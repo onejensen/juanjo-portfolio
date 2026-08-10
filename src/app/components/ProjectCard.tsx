@@ -1,20 +1,34 @@
 "use client";
 
 import { useLanguage } from '../context/LanguageContext';
+import ProjectPreview, { ProjectPreviewVariant } from './ProjectPreview';
 
 interface ProjectCardProps {
     title: string;
     description: string;
     tags?: string[];
-    link?: string;
+    link: string;
+    preview: {
+        variant: ProjectPreviewVariant;
+        label: string;
+        domain: string;
+        image?: string;
+    };
 }
 
-export default function ProjectCard({ title, description, tags, link }: ProjectCardProps) {
+export default function ProjectCard({ title, description, tags, link, preview }: ProjectCardProps) {
     const { t } = useLanguage();
 
     return (
-        <div className="group relative p-8 rounded-2xl bg-zinc-900/40 border border-zinc-800/50 hover:border-zinc-700 transition-all duration-300">
-            <div className="space-y-4">
+        <a
+            href={link}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t.projects.cta}: ${title}`}
+            className="group relative block overflow-hidden rounded-lg border border-zinc-800/50 bg-zinc-900/40 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+        >
+            <ProjectPreview {...preview} />
+            <div className="space-y-4 p-8">
                 <div className="flex flex-wrap gap-2">
                     {tags?.map((tag) => (
                         <span key={tag} className="text-[10px] font-black uppercase tracking-[0.2em] text-white bg-white/5 border border-white/10 px-2.5 py-1 rounded">
@@ -32,25 +46,12 @@ export default function ProjectCard({ title, description, tags, link }: ProjectC
                 </p>
 
                 <div className="pt-4">
-                    {link ? (
-                        <a
-                            href={link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-white text-black font-black text-xs uppercase tracking-widest volumetric-hover"
-                        >
-                            {t.projects.cta}
-                            <svg aria-hidden="true" className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </a>
-                    ) : (
-                        <span className="inline-flex px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 border border-zinc-800 rounded">
-                            {t.projects.privateProject}
-                        </span>
-                    )}
+                    <span className="inline-flex items-center gap-3 rounded-md bg-white px-5 py-3 text-xs font-black uppercase tracking-widest text-black transition-transform duration-300 group-hover:translate-x-1">
+                        {t.projects.cta}
+                        <span aria-hidden="true">-&gt;</span>
+                    </span>
                 </div>
             </div>
-        </div>
+        </a>
     );
 }

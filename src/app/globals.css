@@ -48,3 +48,141 @@ textarea {
     border-bottom-color: #ffffff;
   }
 }
+
+.project-preview {
+  position: relative;
+  height: 12.5rem;
+  overflow: hidden;
+  isolation: isolate;
+  background: #18181b;
+}
+
+.project-preview__image,
+.project-preview__shade {
+  position: absolute;
+  inset: 0;
+}
+
+.project-preview__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.46;
+  transition: transform 0.45s ease;
+}
+
+.group:hover .project-preview__image {
+  transform: scale(1.04);
+}
+
+.project-preview__shade {
+  background: rgba(0, 0, 0, 0.42);
+}
+
+.project-preview__browser {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-preview__browser span {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.project-preview__browser p {
+  margin: 0 0 0 0.35rem;
+  opacity: 0.8;
+}
+
+.project-preview__content {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  color: #fff;
+}
+
+.project-preview__eyebrow {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.project-preview__content strong {
+  display: block;
+  max-width: 17rem;
+  font-size: 1.25rem;
+  line-height: 1.1;
+}
+
+.project-preview__content i {
+  display: block;
+  width: 7rem;
+  height: 0.2rem;
+  margin-top: 0.65rem;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.project-preview__content i + i {
+  width: 4rem;
+  margin-top: 0.35rem;
+}
+
+.project-preview--sozo { background: #29140c; }
+.project-preview--calc { background: #18263d; }
+.project-preview--automarcos { background: #382111; }
+.project-preview--eprom { background: #16322a; }
+.project-preview--imperzavala { background: #3d1f36; }
+.project-preview--stride { background: #15354b; }
+.project-preview--messenger { background: #302244; }
+.project-preview--cars { background: #403019; }
+.project-preview--sensors { background: #173a34; }
+
+.project-preview--automarcos::before,
+.project-preview--eprom::before,
+.project-preview--imperzavala::before,
+.project-preview--stride::before,
+.project-preview--messenger::before,
+.project-preview--cars::before,
+.project-preview--sensors::before {
+  position: absolute;
+  top: 3.5rem;
+  right: 1.25rem;
+  width: 7.5rem;
+  height: 5.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  content: "";
+}
+
+.project-preview--automarcos::after,
+.project-preview--eprom::after,
+.project-preview--imperzavala::after,
+.project-preview--stride::after,
+.project-preview--messenger::after,
+.project-preview--cars::after,
+.project-preview--sensors::after {
+  position: absolute;
+  top: 4.3rem;
+  right: 2rem;
+  width: 6rem;
+  height: 0.32rem;
+  background: rgba(255, 255, 255, 0.52);
+  box-shadow: 0 1rem 0 rgba(255, 255, 255, 0.3), 0 2rem 0 rgba(255, 255, 255, 0.2);
+  content: "";
+}

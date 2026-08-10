@@ -29,8 +29,7 @@ export const translations = {
         projects: {
             title: "Proyectos.",
             subtitle: "Una muestra de mi capacidad para integrar diseño y desarrollo en soluciones digitales funcionales.",
-            cta: "Explorar Proyecto",
-            privateProject: "Trabajo realizado",
+            cta: "Visitar web",
             viewAll: "Explorar Todo",
             selection: "Proyectos Seleccionados",
         },
@@ -86,8 +85,7 @@ export const translations = {
         projects: {
             title: "Projects.",
             subtitle: "A sample of my ability to integrate design and development into functional digital solutions.",
-            cta: "Explore Project",
-            privateProject: "Completed work",
+            cta: "Visit website",
             viewAll: "Explore All",
             selection: "Selected Projects",
         },

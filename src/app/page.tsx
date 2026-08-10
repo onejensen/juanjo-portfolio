@@ -28,13 +28,14 @@ export default function Home() {
                     </a>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    {portfolioProjects.slice(0, 4).map((project) => (
+                    {portfolioProjects.slice(0, 6).map((project) => (
                         <ProjectCard
                             key={project.title}
                             title={project.title}
                             description={project.description[language]}
                             tags={project.tags}
                             link={project.link}
+                            preview={project.preview}
                         />
                     ))}
                 </div>

@@ -24,6 +24,7 @@ export default function ProjectsPage() {
                         description={project.description[language]}
                         tags={project.tags}
                         link={project.link}
+                        preview={project.preview}
                     />
                 ))}
             </div>

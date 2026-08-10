@@ -1,3 +1,5 @@
+import { ProjectPreviewVariant } from '../components/ProjectPreview';
+
 export type PortfolioProject = {
     title: string;
     description: {
@@ -5,7 +7,13 @@ export type PortfolioProject = {
         en: string;
     };
     tags: string[];
-    link?: string;
+    link: string;
+    preview: {
+        variant: ProjectPreviewVariant;
+        label: string;
+        domain: string;
+        image?: string;
+    };
 };
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -16,6 +24,13 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Design and development of a digital experience for Zampa, focused on clear navigation and a considered brand presence.",
         },
         tags: ["Diseño web", "Producto digital"],
+        link: "https://www.getzampa.com/",
+        preview: {
+            variant: "zampa",
+            label: "Descubre y disfruta",
+            domain: "getzampa.com",
+            image: "https://www.getzampa.com/assets/og-image-v2.png",
+        },
     },
     {
         title: "Sozo3D",
@@ -24,6 +39,13 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Web project presenting 3D visualization services and solutions through a visual, straightforward interface.",
         },
         tags: ["3D", "Diseño web"],
+        link: "https://www.sozo3d.es/",
+        preview: {
+            variant: "sozo",
+            label: "Impresión 3D personalizada",
+            domain: "sozo3d.es",
+            image: "https://sozo3d.es/assets/Logo_Sozo3D.jpg",
+        },
     },
     {
         title: "3Dcalc+",
@@ -32,14 +54,55 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Digital tool designed to simplify calculations and estimates for 3D printing and visualization projects.",
         },
         tags: ["Web app", "UX/UI", "3D"],
+        link: "https://www.3dcalc.app/index.html",
+        preview: {
+            variant: "calc",
+            label: "Calcula. Presupuesta. Crea.",
+            domain: "3dcalc.app",
+            image: "https://www.3dcalc.app/assets/logo-512.png",
+        },
     },
     {
-        title: "Webs para clientes",
+        title: "Talleres Automarcos",
         description: {
-            es: "Diseño y desarrollo de sitios web a medida para clientes, desde la identidad visual hasta una experiencia lista para publicar.",
-            en: "Custom website design and development for clients, from visual identity to a publication-ready experience.",
+            es: "Sitio web corporativo para un taller de automoción, diseñado para comunicar servicios y facilitar el contacto con clientes.",
+            en: "Corporate website for an automotive workshop, designed to communicate services and make customer contact easier.",
         },
-        tags: ["Diseño web", "Desarrollo", "Clientes"],
+        tags: ["Diseño web", "Desarrollo", "Automoción"],
+        link: "https://www.talleresautomarcos.com/",
+        preview: {
+            variant: "automarcos",
+            label: "Talleres Automarcos",
+            domain: "talleresautomarcos.com",
+        },
+    },
+    {
+        title: "Electromecánica EPROM",
+        description: {
+            es: "Web corporativa para servicios de electromecánica, con una presentación clara de especialidades y vías de contacto.",
+            en: "Corporate website for electromechanical services, with a clear presentation of specialties and contact options.",
+        },
+        tags: ["Diseño web", "Desarrollo", "Servicios"],
+        link: "https://www.electromecanicaeprom.com/",
+        preview: {
+            variant: "eprom",
+            label: "Electromecánica EPROM",
+            domain: "electromecanicaeprom.com",
+        },
+    },
+    {
+        title: "Imper Zavala",
+        description: {
+            es: "Sitio web a medida para presentar servicios profesionales con una identidad digital directa y cuidada.",
+            en: "Custom website presenting professional services through a direct, polished digital identity.",
+        },
+        tags: ["Diseño web", "Desarrollo", "Cliente"],
+        link: "https://www.imperzavala.com/",
+        preview: {
+            variant: "imperzavala",
+            label: "Imper Zavala",
+            domain: "imperzavala.com",
+        },
     },
     {
         title: "StrideSense",
@@ -49,6 +112,11 @@ export const portfolioProjects: PortfolioProject[] = [
         },
         tags: ["Diseño UI", "Go", "Kafka", "Flutter"],
         link: "https://github.com/onejensen",
+        preview: {
+            variant: "stride",
+            label: "Live race monitoring",
+            domain: "github.com/onejensen",
+        },
     },
     {
         title: "Web Messenger",
@@ -58,6 +126,11 @@ export const portfolioProjects: PortfolioProject[] = [
         },
         tags: ["UI/UX", "Node.js", "Flutter"],
         link: "https://github.com/onejensen/web-messenger",
+        preview: {
+            variant: "messenger",
+            label: "Conversaciones en vivo",
+            domain: "github.com/onejensen",
+        },
     },
     {
         title: "Cars-Comparison",
@@ -67,6 +140,11 @@ export const portfolioProjects: PortfolioProject[] = [
         },
         tags: ["Go", "HTML/CSS", "PostgreSQL"],
         link: "https://github.com/onejensen/cars",
+        preview: {
+            variant: "cars",
+            label: "Compara cada detalle",
+            domain: "github.com/onejensen",
+        },
     },
     {
         title: "Accelerometer App",
@@ -76,5 +154,10 @@ export const portfolioProjects: PortfolioProject[] = [
         },
         tags: ["Flutter", "Dart", "Sensors"],
         link: "https://github.com/onejensen",
+        preview: {
+            variant: "sensors",
+            label: "Datos en movimiento",
+            domain: "github.com/onejensen",
+        },
     },
 ];
