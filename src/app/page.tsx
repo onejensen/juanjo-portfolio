@@ -2,24 +2,10 @@
 
 import ProjectCard from './components/ProjectCard';
 import { useLanguage } from './context/LanguageContext';
+import { portfolioProjects } from './data/projects';
 
 export default function Home() {
     const { t, language } = useLanguage();
-
-    const projects = [
-        {
-            title: "StrideSense",
-            description: language === 'es' ? "Sistema de monitoreo en tiempo real para maratones. Arquitectura eficiente con Go, Kafka y Flutter." : "Real-time marathon monitoring system. Efficient architecture with Go, Kafka, and Flutter.",
-            tags: ["Diseño UI", "Go", "Kafka", "Flutter"],
-            link: "https://github.com/onejensen"
-        },
-        {
-            title: "Web Messenger",
-            description: language === 'es' ? "Aplicación de mensajería full-stack con enfoque en la experiencia de usuario y comunicación en vivo." : "Full-stack messaging app with a focus on user experience and live communication.",
-            tags: ["UI/UX", "Node.js", "Flutter"],
-            link: "https://github.com/onejensen/web-messenger"
-        }
-    ];
 
     return (
         <div className="space-y-32">
@@ -42,8 +28,14 @@ export default function Home() {
                     </a>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    {projects.map((project) => (
-                        <ProjectCard key={project.title} {...project} />
+                    {portfolioProjects.slice(0, 4).map((project) => (
+                        <ProjectCard
+                            key={project.title}
+                            title={project.title}
+                            description={project.description[language]}
+                            tags={project.tags}
+                            link={project.link}
+                        />
                     ))}
                 </div>
             </section>

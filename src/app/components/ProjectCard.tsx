@@ -32,17 +32,23 @@ export default function ProjectCard({ title, description, tags, link }: ProjectC
                 </p>
 
                 <div className="pt-4">
-                    <a
-                        href={link || "#"}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-white text-black font-black text-xs uppercase tracking-widest volumetric-hover"
-                    >
-                        {t.projects.cta}
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                        </svg>
-                    </a>
+                    {link ? (
+                        <a
+                            href={link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-3 px-8 py-4 rounded-xl bg-white text-black font-black text-xs uppercase tracking-widest volumetric-hover"
+                        >
+                            {t.projects.cta}
+                            <svg aria-hidden="true" className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                            </svg>
+                        </a>
+                    ) : (
+                        <span className="inline-flex px-3 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 border border-zinc-800 rounded">
+                            {t.projects.privateProject}
+                        </span>
+                    )}
                 </div>
             </div>
         </div>
