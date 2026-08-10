@@ -8,6 +8,7 @@ interface ProjectCardProps {
     description: string;
     tags?: string[];
     link: string;
+    category: 'web' | 'software';
     preview: {
         variant: ProjectPreviewVariant;
         label: string;
@@ -16,7 +17,7 @@ interface ProjectCardProps {
     };
 }
 
-export default function ProjectCard({ title, description, tags, link, preview }: ProjectCardProps) {
+export default function ProjectCard({ title, description, tags, link, category, preview }: ProjectCardProps) {
     const { t } = useLanguage();
 
     return (
@@ -27,7 +28,7 @@ export default function ProjectCard({ title, description, tags, link, preview }:
             aria-label={`${t.projects.cta}: ${title}`}
             className="group relative block overflow-hidden rounded-lg border border-zinc-800/50 bg-zinc-900/40 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
-            <ProjectPreview {...preview} />
+            <ProjectPreview {...preview} kindLabel={category === 'web' ? t.projects.websites : t.projects.software} />
             <div className="space-y-4 p-8">
                 <div className="flex flex-wrap gap-2">
                     {tags?.map((tag) => (

@@ -14,10 +14,11 @@ interface ProjectPreviewProps {
     variant: ProjectPreviewVariant;
     label: string;
     domain: string;
+    kindLabel: string;
     image?: string;
 }
 
-export default function ProjectPreview({ variant, label, domain, image }: ProjectPreviewProps) {
+export default function ProjectPreview({ variant, label, domain, kindLabel, image }: ProjectPreviewProps) {
     return (
         <div className={`project-preview project-preview--${variant}`} aria-hidden="true">
             {image && <img className="project-preview__image" src={image} alt="" />}
@@ -29,7 +30,7 @@ export default function ProjectPreview({ variant, label, domain, image }: Projec
                 <p>{domain}</p>
             </div>
             <div className="project-preview__content">
-                <span className="project-preview__eyebrow">Proyecto web</span>
+                <span className="project-preview__eyebrow">{kindLabel}</span>
                 <strong>{label}</strong>
                 <i />
                 <i />

@@ -32,6 +32,8 @@ export const translations = {
             cta: "Visitar web",
             viewAll: "Explorar Todo",
             selection: "Proyectos Seleccionados",
+            websites: "Webs",
+            software: "Software",
         },
         contact: {
             title1: "Di",
@@ -88,6 +90,8 @@ export const translations = {
             cta: "Visit website",
             viewAll: "Explore All",
             selection: "Selected Projects",
+            websites: "Websites",
+            software: "Software",
         },
         contact: {
             title1: "Say",

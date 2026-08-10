@@ -8,6 +8,7 @@ export type PortfolioProject = {
     };
     tags: string[];
     link: string;
+    category: 'web' | 'software';
     preview: {
         variant: ProjectPreviewVariant;
         label: string;
@@ -24,6 +25,7 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Design and development of a digital experience for Zampa, focused on clear navigation and a considered brand presence.",
         },
         tags: ["Diseño web", "Producto digital"],
+        category: "web",
         link: "https://www.getzampa.com/",
         preview: {
             variant: "zampa",
@@ -39,6 +41,7 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Web project presenting 3D visualization services and solutions through a visual, straightforward interface.",
         },
         tags: ["3D", "Diseño web"],
+        category: "web",
         link: "https://www.sozo3d.es/",
         preview: {
             variant: "sozo",
@@ -54,6 +57,7 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Digital tool designed to simplify calculations and estimates for 3D printing and visualization projects.",
         },
         tags: ["Web app", "UX/UI", "3D"],
+        category: "software",
         link: "https://www.3dcalc.app/index.html",
         preview: {
             variant: "calc",
@@ -69,11 +73,13 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Corporate website for an automotive workshop, designed to communicate services and make customer contact easier.",
         },
         tags: ["Diseño web", "Desarrollo", "Automoción"],
+        category: "web",
         link: "https://www.talleresautomarcos.com/",
         preview: {
             variant: "automarcos",
             label: "Talleres Automarcos",
             domain: "talleresautomarcos.com",
+            image: "https://www.talleresautomarcos.com/galeria/IMG-20250412-WA0008.jpg",
         },
     },
     {
@@ -83,11 +89,13 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Corporate website for electromechanical services, with a clear presentation of specialties and contact options.",
         },
         tags: ["Diseño web", "Desarrollo", "Servicios"],
+        category: "web",
         link: "https://www.electromecanicaeprom.com/",
         preview: {
             variant: "eprom",
             label: "Electromecánica EPROM",
             domain: "electromecanicaeprom.com",
+            image: "https://www.electromecanicaeprom.com/logo.jpg",
         },
     },
     {
@@ -97,11 +105,13 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Custom website presenting professional services through a direct, polished digital identity.",
         },
         tags: ["Diseño web", "Desarrollo", "Cliente"],
+        category: "web",
         link: "https://www.imperzavala.com/",
         preview: {
             variant: "imperzavala",
             label: "Imper Zavala",
             domain: "imperzavala.com",
+            image: "https://www.imperzavala.com/assets/og-image.jpg",
         },
     },
     {
@@ -111,6 +121,7 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Real-time marathon monitoring system. Efficient architecture with Go, Kafka, and Flutter.",
         },
         tags: ["Diseño UI", "Go", "Kafka", "Flutter"],
+        category: "software",
         link: "https://github.com/onejensen",
         preview: {
             variant: "stride",
@@ -125,6 +136,7 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Full-stack messaging app with a focus on user experience and live communication.",
         },
         tags: ["UI/UX", "Node.js", "Flutter"],
+        category: "software",
         link: "https://github.com/onejensen/web-messenger",
         preview: {
             variant: "messenger",
@@ -139,6 +151,7 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Go web application for vehicle specification comparisons.",
         },
         tags: ["Go", "HTML/CSS", "PostgreSQL"],
+        category: "software",
         link: "https://github.com/onejensen/cars",
         preview: {
             variant: "cars",
@@ -153,6 +166,7 @@ export const portfolioProjects: PortfolioProject[] = [
             en: "Mobile app for real-time sensor data visualization.",
         },
         tags: ["Flutter", "Dart", "Sensors"],
+        category: "software",
         link: "https://github.com/onejensen",
         preview: {
             variant: "sensors",

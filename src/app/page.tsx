@@ -6,6 +6,8 @@ import { portfolioProjects } from './data/projects';
 
 export default function Home() {
     const { t, language } = useLanguage();
+    const websiteProjects = portfolioProjects.filter((project) => project.category === 'web');
+    const softwareProjects = portfolioProjects.filter((project) => project.category === 'software');
 
     return (
         <div className="space-y-32">
@@ -27,17 +29,23 @@ export default function Home() {
                         {t.projects.viewAll} <span className="text-zinc-800">/</span>
                     </a>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-                    {portfolioProjects.slice(0, 6).map((project) => (
-                        <ProjectCard
-                            key={project.title}
-                            title={project.title}
-                            description={project.description[language]}
-                            tags={project.tags}
-                            link={project.link}
-                            preview={project.preview}
-                        />
-                    ))}
+                <div className="space-y-16">
+                    <section className="space-y-8">
+                        <h3 className="text-lg font-bold text-white">{t.projects.websites}</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            {websiteProjects.map((project) => (
+                                <ProjectCard key={project.title} title={project.title} description={project.description[language]} tags={project.tags} link={project.link} category={project.category} preview={project.preview} />
+                            ))}
+                        </div>
+                    </section>
+                    <section className="space-y-8">
+                        <h3 className="text-lg font-bold text-white">{t.projects.software}</h3>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            {softwareProjects.slice(0, 3).map((project) => (
+                                <ProjectCard key={project.title} title={project.title} description={project.description[language]} tags={project.tags} link={project.link} category={project.category} preview={project.preview} />
+                            ))}
+                        </div>
+                    </section>
                 </div>
             </section>
 

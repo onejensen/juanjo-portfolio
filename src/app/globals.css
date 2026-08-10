@@ -154,6 +154,12 @@ textarea {
 .project-preview--cars { background: #403019; }
 .project-preview--sensors { background: #173a34; }
 
+.project-preview--automarcos .project-preview__image,
+.project-preview--eprom .project-preview__image,
+.project-preview--imperzavala .project-preview__image {
+  opacity: 0.58;
+}
+
 .project-preview--automarcos::before,
 .project-preview--eprom::before,
 .project-preview--imperzavala::before,
