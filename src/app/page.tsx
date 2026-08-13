@@ -11,18 +11,19 @@ export default function Home() {
 
     return (
         <div className="space-y-32">
-            <section className="space-y-10">
-                <h1 className="text-5xl md:text-8xl font-bold tracking-tighter leading-[1.1] text-white max-w-5xl">
+            <section className="hero-motion space-y-10">
+                <p className="hero-kicker">Juanjo Coll / Portfolio</p>
+                <h1 className="hero-motion__title text-5xl md:text-8xl font-bold tracking-tighter leading-[1.1] text-white max-w-5xl">
                     {t.hero.title1} <br />
                     <span className="text-zinc-600">{t.hero.title2} </span> <br />
                     {t.hero.title3}
                 </h1>
-                <p className="max-w-3xl text-xl text-zinc-400 leading-relaxed font-medium">
+                <p className="hero-motion__copy max-w-3xl text-xl text-zinc-400 leading-relaxed font-medium">
                     {t.hero.description1} {t.hero.description2} {t.hero.description3} Kood/Sisu{t.hero.description4}
                 </p>
             </section>
 
-            <section className="space-y-20">
+            <section className="reveal-section space-y-20">
                 <div className="flex items-center justify-between border-b border-zinc-900 pb-8">
                     <h2 className="text-xs font-black uppercase tracking-[0.4em] text-zinc-600">{t.projects.selection}</h2>
                     <a href="/projects" className="text-xs font-black uppercase tracking-widest text-white hover:text-blue-500 transition-colors flex items-center gap-3">
@@ -30,7 +31,7 @@ export default function Home() {
                     </a>
                 </div>
                 <div className="space-y-16">
-                    <section className="space-y-8">
+                    <section className="reveal-section space-y-8">
                         <h3 className="text-lg font-bold text-white">{t.projects.websites}</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                             {websiteProjects.map((project) => (
@@ -38,7 +39,7 @@ export default function Home() {
                             ))}
                         </div>
                     </section>
-                    <section className="space-y-8">
+                    <section className="reveal-section space-y-8">
                         <h3 className="text-lg font-bold text-white">{t.projects.software}</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                             {softwareProjects.slice(0, 3).map((project) => (
@@ -49,7 +50,7 @@ export default function Home() {
                 </div>
             </section>
 
-            <section className="space-y-20">
+            <section className="reveal-section space-y-20">
                 <div className="border-b border-zinc-900 pb-8">
                     <h2 className="text-xs font-black uppercase tracking-[0.4em] text-zinc-600">{t.expert.title}</h2>
                 </div>

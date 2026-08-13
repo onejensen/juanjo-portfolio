@@ -13,6 +13,7 @@
 :root {
   background-color: #000000;
   color: #ffffff;
+  --scroll-position: 0;
 }
 
 body {
@@ -20,6 +21,61 @@ body {
   color: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.motion-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.58;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, transparent 0%, rgba(59, 130, 246, 0.08) 50%, transparent 100%);
+  background-size: 4rem 4rem, 4rem 4rem, 100% 100%;
+  background-position: 0 calc(var(--scroll-position) * -0.08px), 0 calc(var(--scroll-position) * -0.08px), 0 0;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.hero-motion {
+  position: relative;
+  transform: translateY(calc(var(--scroll-position) * -0.035px));
+  will-change: transform;
+}
+
+.hero-kicker {
+  color: #71717a;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero-motion__title,
+.hero-motion__copy {
+  animation: rise-in 0.8s both cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-motion__copy {
+  animation-delay: 120ms;
+}
+
+.reveal-section {
+  animation: rise-in linear both;
+  animation-timeline: view();
+  animation-range: entry 5% cover 28%;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.8rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @utility volumetric-hover {
@@ -68,11 +124,19 @@ textarea {
   height: 100%;
   object-fit: cover;
   opacity: 0.46;
+  transform: translateY(calc(var(--scroll-position) * 0.025px)) scale(1.08);
   transition: transform 0.45s ease;
+  will-change: transform;
 }
 
 .group:hover .project-preview__image {
-  transform: scale(1.04);
+  transform: translateY(calc(var(--scroll-position) * 0.015px)) scale(1.14);
+}
+
+.project-card {
+  animation: rise-in linear both;
+  animation-timeline: view();
+  animation-range: entry 5% cover 30%;
 }
 
 .project-preview__shade {
@@ -191,4 +255,20 @@ textarea {
   background: rgba(255, 255, 255, 0.52);
   box-shadow: 0 1rem 0 rgba(255, 255, 255, 0.3), 0 2rem 0 rgba(255, 255, 255, 0.2);
   content: "";
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero-motion,
+  .project-preview__image {
+    transform: none;
+  }
 }

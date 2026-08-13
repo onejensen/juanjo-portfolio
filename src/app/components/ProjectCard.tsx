@@ -26,7 +26,7 @@ export default function ProjectCard({ title, description, tags, link, category, 
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${t.projects.cta}: ${title}`}
-            className="group relative block overflow-hidden rounded-lg border border-zinc-800/50 bg-zinc-900/40 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="project-card group relative block overflow-hidden rounded-lg border border-zinc-800/50 bg-zinc-900/40 transition-all duration-300 hover:-translate-y-1 hover:border-zinc-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
         >
             <ProjectPreview {...preview} kindLabel={category === 'web' ? t.projects.websites : t.projects.software} />
             <div className="space-y-4 p-8">

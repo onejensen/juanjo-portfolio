@@ -11,14 +11,15 @@ export default function ProjectsPage() {
 
     return (
         <div className="space-y-24">
-            <div className="space-y-6">
-                <h1 className="text-5xl md:text-8xl font-bold tracking-tighter text-white">{t.projects.title}</h1>
+            <div className="hero-motion space-y-6">
+                <p className="hero-kicker">Juanjo Coll / Portfolio</p>
+                <h1 className="hero-motion__title text-5xl md:text-8xl font-bold tracking-tighter text-white">{t.projects.title}</h1>
                 <p className="text-xl text-zinc-400 max-w-2xl font-medium leading-relaxed">
                     {t.projects.subtitle}
                 </p>
             </div>
 
-            <section className="space-y-8">
+            <section className="reveal-section space-y-8">
                 <h2 className="border-b border-zinc-900 pb-5 text-xs font-black uppercase tracking-[0.4em] text-zinc-500">{t.projects.websites}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
                     {websiteProjects.map((project) => (
@@ -27,7 +28,7 @@ export default function ProjectsPage() {
                 </div>
             </section>
 
-            <section className="space-y-8">
+            <section className="reveal-section space-y-8">
                 <h2 className="border-b border-zinc-900 pb-5 text-xs font-black uppercase tracking-[0.4em] text-zinc-500">{t.projects.software}</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
                     {softwareProjects.map((project) => (
