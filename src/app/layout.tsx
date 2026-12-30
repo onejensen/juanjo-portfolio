@@ -5,16 +5,31 @@ import Header from "./components/Header";
 import { LanguageProvider } from "./context/LanguageContext";
 import { FooterCopy } from "./components/FooterCopy";
 import ScrollMotion from "./components/ScrollMotion";
+import { SITE_URL } from "./site";
 
 export const metadata: Metadata = {
+    metadataBase: new URL(SITE_URL),
     title: "Juanjo Coll — Graphic Designer & Software Developer",
-    description: "Especializado en interfaces elegantes y sistemas eficientes con Go, React y Flutter.",
+    description: "Especializado en interfaces elegantes y sistemas eficientes.",
+    alternates: { canonical: "./" },
+    openGraph: { type: "website", siteName: "Juanjo Coll", locale: "es_ES", url: "./" },
+    twitter: { card: "summary" },
+};
+
+const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Juanjo Coll",
+    url: SITE_URL,
+    jobTitle: "Graphic Designer & Software Developer",
+    sameAs: ["https://github.com/onejensen", "https://www.linkedin.com/in/juanjo-coll/"],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html lang="es" className="dark">
             <body className="min-h-screen bg-black text-white selection:bg-blue-500/30">
+                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />
                 <LanguageProvider>
                     <ScrollMotion />
                     <Header />
